@@ -116,9 +116,9 @@ public class Polynomial {
 	public double computePolynomial(double x) {
 		// TODO (Question 4): implement
 		int degree = getDegree();
-		double value = 0.0;
-		for (int i = 0; i <= degree; i++) {
-			value += coefficients[i] * Math.pow(x, i);
+		double value = coefficients[degree];
+		for (int i = degree - 1; i >= 0; i--) {
+			value = value * x + coefficients[i];
 		}
 		return value;
 	}
