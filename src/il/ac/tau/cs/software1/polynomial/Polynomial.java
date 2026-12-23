@@ -115,7 +115,12 @@ public class Polynomial {
 	 */
 	public double computePolynomial(double x) {
 		// TODO (Question 4): implement
-		return 0.0;
+		int degree = getDegree();
+		double value = 0.0;
+		for (int i = 0; i <= degree; i++) {
+			value += coefficients[i] * Math.pow(x, i);
+		}
+		return value;
 	}
 
 	/*
@@ -127,7 +132,16 @@ public class Polynomial {
 	 */
 	public Polynomial getFirstDerivation() {
 		// TODO (Question 5): implement
-		return null;
+		int degree = getDegree();
+		if (degree == 0) {
+			return new Polynomial();
+		}
+
+		double[] derivative = new double[degree];
+		for (int i = 1; i <= degree; i++) {
+			derivative[i - 1] = i * coefficients[i];
+		}
+		return new Polynomial(derivative);
 	}
 
 	/*
@@ -137,6 +151,8 @@ public class Polynomial {
 	 */
 	public boolean isExtrema(double x) {
 		// TODO (Question 6): implement
-		return false;
+		Polynomial firstDerivative = getFirstDerivation();
+		return firstDerivative.computePolynomial(x) == 0.0
+				&& firstDerivative.getFirstDerivation().computePolynomial(x) != 0.0;
 	}
 }
